@@ -1,13 +1,16 @@
 import express from "express";
-const fs = require("fs");
-const path = require("path");
+import fs from "fs";
+import path from "path";
+import { fileURLToPath } from "url";
 
 const app = express();
 const PORT = 3000;
-const dataFile = path.join(__dirname, "requests.json");
+const currentFile = fileURLToPath(import.meta.url);
+const currentDirectory = path.dirname(currentFile);
+const dataFile = path.join(currentDirectory, "requests.json");
 
 app.use(express.json());
-app.use(express.static(path.join(__dirname, "public")));
+app.use(express.static(path.join(currentDirectory, "public")));
 
 function readRequests() {
     try {
